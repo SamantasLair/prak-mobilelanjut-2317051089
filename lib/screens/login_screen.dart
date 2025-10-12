@@ -1,6 +1,33 @@
 import 'package:flutter/material.dart';
 import 'signup_screen.dart';
 import 'dashboard_screen.dart';
+import 'splash_screen.dart';
+
+class JustduitLogo extends StatelessWidget {
+  const JustduitLogo({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Image.asset(
+          'assets/images/logo-mola.png',
+          height: 32,
+        ),
+        const SizedBox(width: 8),
+        const Text(
+          'Justduit',
+          style: TextStyle(
+            fontSize: 32,
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF0D1C2E),
+          ),
+        ),
+      ],
+    );
+  }
+}
 
 class LoginScreen extends StatefulWidget {
   static const route = '/signin';
@@ -70,11 +97,7 @@ class LoginScreenState extends State<LoginScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Image.asset(
-                  'assets/images/logo-mola.png',
-                  height: 80,
-                  fit: BoxFit.contain,
-                ),
+                const JustduitLogo(),
                 const SizedBox(height: 18),
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 24),
@@ -140,7 +163,6 @@ class LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       const SizedBox(height: 6),
-                      // BLOK KODE YANG DIUBAH
                       primaryButton('Sign In Now', () {
                         if (_email.text.isEmpty || _pass.text.isEmpty) {
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -153,12 +175,11 @@ class LoginScreenState extends State<LoginScreen> {
                         } else {
                           Navigator.pushNamedAndRemoveUntil(
                             context,
-                            DashboardScreen.route,
+                            SplashScreen.route,
                             (route) => false,
                           );
                         }
                       }),
-                      // AKHIR BLOK KODE YANG DIUBAH
                       const SizedBox(height: 14),
                       Center(
                         child: TextButton(
