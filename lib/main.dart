@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'screens/login_screen.dart';
 import 'screens/signup_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/splash_screen.dart';
 
 void main() => runApp(const JustduitApp());
 
@@ -39,10 +40,10 @@ class JustduitApp extends StatelessWidget {
       ),
       initialRoute: LoginScreen.route,
       routes: {
-        '/signin': (context) => const LoginScreen(),
-        '/signup': (context) => const SignupScreen(),
+        LoginScreen.route: (context) => const LoginScreen(),
+        SignupScreen.route: (context) => const SignupScreen(),
         DashboardScreen.route: (context) => const DashboardScreen(),
-        
+        SplashScreen.route: (context) => const SplashScreen(),
       },
     );
   }
